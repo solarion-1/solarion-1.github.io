@@ -81,17 +81,20 @@
       border-radius: 50%; background: var(--glow, rgba(105, 227, 239, .12)); filter: blur(4px); pointer-events: none;
     }
     .project.browser { --glow: rgba(155, 140, 255, .17); }
+    .project.dadish { --glow: rgba(111, 204, 113, .18); }
     .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .project-icon {
       width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px;
       color: var(--cyan); background: rgba(105, 227, 239, .1); font-size: 1.25rem;
     }
     .browser .project-icon { color: #b5aaff; background: rgba(155, 140, 255, .12); }
+    .dadish .project-icon { color: #9be59d; background: rgba(111, 204, 113, .12); }
     .status { color: var(--muted); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
     .project h3 { margin: 21px 0 8px; font-size: 1.35rem; letter-spacing: -.025em; }
     .project p { min-height: 52px; margin: 0 0 19px; color: var(--muted); font-size: .94rem; }
     .text-link { color: var(--cyan); font-size: .9rem; font-weight: 750; }
     .browser .text-link { color: #b5aaff; }
+    .dadish .text-link { color: #9be59d; }
     .about {
       display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
       padding: 30px; border: 1px solid var(--line); border-radius: 20px;
@@ -174,6 +177,16 @@
             <h3>Blockbound</h3>
             <p>Explore, build, craft, and survive in a browser-based voxel world.</p>
             <a class="text-link" href="https://solarion-1.github.io/Blockbound/" target="_blank" rel="noopener noreferrer">Play Blockbound ↗</a>
+          </article>
+
+          <article class="project dadish">
+            <div class="project-top">
+              <div class="project-icon" aria-hidden="true">🥕</div>
+              <span class="status">Game project</span>
+            </div>
+            <h3>Dadish</h3>
+            <p>Play as a radish dad on a platforming adventure to find his missing kids.</p>
+            <a class="text-link" href="https://solarion-1.github.io/Dadish/" target="_blank" rel="noopener noreferrer">Play Dadish ↗</a>
           </article>
         </div>
       </section>
