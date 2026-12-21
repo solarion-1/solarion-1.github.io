@@ -226,6 +226,9 @@
       const link = card.querySelector(".text-link");
       if (!status || !link || status.textContent.trim().toLowerCase() !== "game project") return;
 
+      // Blockbound should open its real page directly, not inside an about:blank iframe.
+      if (link.href.includes("/Blockbound/")) return;
+
       link.addEventListener("click", (event) => {
         event.preventDefault();
 
