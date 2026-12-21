@@ -20,8 +20,20 @@
 </main>
 <script>
 document.getElementById("launch").addEventListener("click",()=>{
-  document.title="Solarion";
-  document.body.innerHTML='<iframe title="Solarion Dashboard" src="/dashboard/" style="position:fixed;inset:0;width:100%;height:100%;border:0;background:#080d18"></iframe>';
+  const dashboardTab = window.open("about:blank", "_blank");
+  if (!dashboardTab) {
+    alert("Please allow pop-ups for solarion-1.github.io and try again.");
+    return;
+  }
+
+  dashboardTab.document.open();
+  dashboardTab.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Solarion</title><style>html,body,iframe{width:100%;height:100%;margin:0;border:0;background:#080d18;overflow:hidden}</style></head><body><iframe title="Solarion Dashboard" src="https://solarion-1.github.io/dashboard/"></iframe></body></html>');
+  dashboardTab.document.close();
+  dashboardTab.focus();
+
+  // Attempt to close the launch tab. Browsers may block closing tabs
+  // that were not originally opened by script.
+  window.setTimeout(() => window.close(), 150);
 });
 </script>
 </body>
