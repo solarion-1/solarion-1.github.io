@@ -1,30 +1,91 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<title>Launch Solarion</title>
+<title>Solarion — Sign in</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:#edf4ff;background:radial-gradient(ellipse at 20% 10%,#1b4160 0,transparent 45%),radial-gradient(ellipse at 85% 80%,#30265d 0,transparent 40%),#080d18;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center;gap:18px}.card{width:min(560px,100%);padding:42px;border:1px solid #33445e;border-radius:24px;background:#101b2dcc;box-shadow:0 24px 80px #0008;text-align:center}.mark{width:58px;height:58px;margin:0 auto 18px;display:grid;place-items:center;border-radius:17px;color:#07121b;background:linear-gradient(135deg,#69e3ef,#a6a0ff);font-size:30px;font-weight:900}.eyebrow{color:#69e3ef;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}h1{margin:12px 0;font-size:clamp(38px,8vw,58px);letter-spacing:-.06em}p{color:#aab9d0;line-height:1.6}.launch{margin-top:22px;padding:15px 25px;border:0;border-radius:12px;color:#07121b;background:linear-gradient(105deg,#69e3ef,#a6a0ff);font-size:16px;font-weight:850;cursor:pointer}.note{font-size:12px;margin-top:18px}
+:root{color-scheme:dark;--bg:#080d18;--panel:#111b2f;--line:#263653;--text:#edf4ff;--muted:#9aaac3;--cyan:#69e3ef;--violet:#9b8cff;--red:#ff8585;--green:#85e0b1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 5%,#346fb733,transparent 34rem),radial-gradient(ellipse at 88% 25%,#704bbe2e,transparent 31rem),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,Segoe UI,sans-serif}
+.wrap{width:min(1000px,calc(100% - 32px));margin:auto;padding:28px 0 60px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0 20px;margin-bottom:28px}.brand{font-weight:900;letter-spacing:.14em}.brand b{display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#08121b;border-radius:10px;width:34px;height:34px;margin-right:10px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:0 0 8px}h2{font-size:1.25rem;margin:0 0 14px}p{color:var(--muted)}.sub{margin:0 0 24px}.panel{background:#111b2fdd;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 18px 50px #0003}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}.field{display:grid;gap:6px;margin:12px 0}label{color:#c9d7eb;font-size:.9rem}input,select{width:100%;border:1px solid #344766;background:#091323;color:var(--text);border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #69e3ef20}.btn{border:0;border-radius:10px;padding:11px 16px;font:700 .95rem inherit;background:linear-gradient(120deg,var(--cyan),var(--violet));color:#08121b;cursor:pointer}.btn.secondary{background:#263653;color:var(--text);border:1px solid #405477}.btn.danger{background:#5a2936;color:#ffdce1;border:1px solid #8b4052}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.status{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#0a1424;margin:14px 0;color:var(--muted);white-space:pre-wrap}.status.good{border-color:#36795c;color:var(--green)}.status.bad{border-color:#8b4052;color:#ffb3b3}.muted{color:var(--muted)}.small{font-size:.83rem}.item{border-top:1px solid var(--line);padding:13px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}.item:first-child{border-top:0}.item strong{display:block}.tag{font-size:.75rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}.item .actions{margin:0}.item .btn{padding:7px 10px;font-size:.82rem}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:#18263e;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:9px;cursor:pointer}.tabs button.active{color:var(--cyan);border-color:var(--cyan)}footer{margin-top:30px;color:var(--muted);font-size:.82rem}
+@media(max-width:600px){.panel{padding:17px}.item{align-items:flex-start;flex-direction:column}.item .actions{width:100%}}
 </style>
 </head>
-<body>
-<main class="card">
-<div class="mark">S</div>
-<div class="eyebrow">Welcome to Solarion</div>
-<h1>Ready to launch?</h1>
-<p>Open your Solarion dashboard.</p>
-<button class="launch" id="launch">Launch Solarion ↗</button>
-<p class="note">Your dashboard opens normally in this tab.</p>
+<body><main class="wrap">
+<header><div class="brand"><b>S</b>SOLARION</div><a class="muted" href="https://solarion-1.github.io/">Home ↗</a></header>
+<h1>Sign in to Solarion</h1><p class="sub">Use your Solarion account to continue. Administrators can manage accounts and registered devices here.</p>
+<div id="message" class="status" role="status" aria-live="polite">Connecting to Solarion authentication…</div>
+<section id="authArea" class="grid">
+ <div class="panel"><h2>Sign in</h2>
+  <form id="loginForm">
+   <div class="field"><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" required minlength="3" maxlength="32"></div>
+   <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required></div>
+   <div class="field"><label for="bypassPass">Administrator emergency bypass (optional)</label><input id="bypassPass" type="password" autocomplete="off"></div>
+   <button class="btn" type="submit">Sign in</button>
+  </form>
+  <p class="small">New devices are held for administrator approval. The bypass is intended only for authorized emergency use.</p>
+ </div>
+ <div class="panel" id="bootstrapPanel"><h2>First-time administrator setup</h2>
+  <p class="small">Only use this once, while the initial setup secret is enabled. The secret is sent directly to the authentication function and is not saved.</p>
+  <form id="bootstrapForm">
+   <div class="field"><label for="bootSecret">One-time bootstrap secret</label><input id="bootSecret" type="password" autocomplete="off" required></div>
+   <div class="field"><label for="adminUser">Administrator username</label><input id="adminUser" required minlength="3" maxlength="32" pattern="[a-z0-9][a-z0-9._-]{2,31}" autocomplete="username"></div>
+   <div class="field"><label for="adminPass">Administrator password (12+ characters)</label><input id="adminPass" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div>
+   <button class="btn secondary" type="submit">Create first administrator</button>
+  </form>
+ </div>
+</section>
+<section id="signedArea" class="hidden">
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><span class="tag" id="roleTag">Account</span><h2 id="welcome" style="margin:4px 0">Welcome</h2><span class="muted small" id="deviceInfo"></span></div><button class="btn secondary" id="logoutBtn">Sign out</button></div>
+ </div>
+ <div id="adminArea" class="hidden">
+  <div class="tabs"><button class="active" data-tab="users">Accounts</button><button data-tab="devices">Devices</button><button data-tab="audit">Audit log</button></div>
+  <section id="tab-users" class="panel"><h2>Create account</h2>
+   <form id="createUserForm" class="grid">
+    <div class="field"><label for="newUser">Username</label><input id="newUser" required minlength="3" maxlength="32" pattern="[a-z0-9][a-z0-9._-]{2,31}"></div>
+    <div class="field"><label for="newPass">Temporary password (12+ characters)</label><input id="newPass" type="password" required minlength="12" maxlength="128"></div>
+    <div class="field"><label for="maxDevices">Maximum approved devices</label><select id="maxDevices"><option value="1">1 device</option><option value="2">2 devices</option><option value="3">3 devices</option><option value="4">4 devices</option><option value="5">5 devices</option><option value="10">10 devices</option></select></div>
+    <div class="field" style="align-self:end"><button class="btn" type="submit">Create user</button></div>
+   </form><h2 style="margin-top:24px">Accounts</h2><div id="usersList" class="muted">Loading…</div>
+  </section>
+  <section id="tab-devices" class="panel hidden"><h2>Registered devices</h2><div id="devicesList" class="muted">Loading…</div></section>
+  <section id="tab-audit" class="panel hidden"><h2>Recent security activity</h2><div id="auditList" class="muted">Loading…</div></section>
+ </div>
+ <div id="userArea" class="panel hidden"><h2>Account access</h2><p>Your account is active. Device authorization is checked by Solarion's authentication service.</p><p class="small muted">If you need to use a different device, ask the administrator to approve it.</p></div>
+</section>
+<footer>Solarion Account Center · Secure sign-in powered by Solarion-Core.</footer>
 </main>
 <script>
-document.getElementById("launch").addEventListener("click",()=>{
-  const button = document.getElementById("launch");
-  button.disabled = true;
-  button.textContent = "Launching…";
-  window.location.href = "https://solarion-1.github.io/dashboard/";
-});
+(() => {
+"use strict";
+const PROJECT="https://qyjbzaqneutclbkhapdo.supabase.co";
+const API=PROJECT+"/functions/v1/solarion-auth";
+const KEY="sb_publishable_ssCc9jA95xjKq-kjcBOClQ_j1VKel8t";
+const $=id=>document.getElementById(id);
+let session=null,accountRole=null,deviceKey="";
+const msg=(text,type="")=>{const el=$("message");el.textContent=text;el.className="status "+type};
+const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function getDeviceKey(){let k=localStorage.getItem("solarion-device-key");if(!k){const b=new Uint8Array(32);crypto.getRandomValues(b);k=Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("solarion-device-key",k)}return k}
+function getDeviceLabel(){return [navigator.userAgentData?.platform||navigator.platform||"Browser",navigator.userAgent.includes("CrOS")?"Chromebook":navigator.userAgent.includes("Windows")?"Windows PC":navigator.userAgent.includes("Mac")?"Mac":"Browser"].filter(Boolean).join(" · ").slice(0,64)}
+async function request(action,data={},auth=true,extraHeaders={}){const headers={"Content-Type":"application/json","apikey":KEY,...extraHeaders};if(auth&&session?.access_token)headers.Authorization="Bearer "+session.access_token;const r=await fetch(API,{method:"POST",headers,body:JSON.stringify({action,...data})});let j={};try{j=await r.json()}catch{}if(!r.ok||j.ok===false){const e=new Error(j.error||"Request failed ("+r.status+")");e.code=j.code;e.status=r.status;throw e}return j}
+function saveSession(s){session=s;localStorage.setItem("solarion-auth-session",JSON.stringify(s))}
+function clearSession(){session=null;accountRole=null;localStorage.removeItem("solarion-auth-session")}
+async function restoreSession(){try{const raw=localStorage.getItem("solarion-auth-session");if(!raw)return false;session=JSON.parse(raw);if(!session.refresh_token)throw Error("Missing refresh token");if(!session.expires_at||session.expires_at*1000<Date.now()+60000){const r=await fetch(PROJECT+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({refresh_token:session.refresh_token})});const s=await r.json();if(!r.ok)throw Error("Session expired");saveSession(s)}const check=await request("check_access",{deviceKey},true);accountRole=check.role;return true}catch(e){clearSession();return false}}
+function showSignedIn(username,role){$("authArea").classList.add("hidden");$("signedArea").classList.remove("hidden");$("welcome").textContent="Signed in as "+username;$("roleTag").textContent=role==="admin"?"Administrator":"Standard account";$("deviceInfo").textContent="This browser's registered device · "+getDeviceLabel();$("adminArea").classList.toggle("hidden",role!=="admin");$("userArea").classList.toggle("hidden",role!=="user");if(role==="admin")refreshAdmin()}
+async function refreshAdmin(){await Promise.all([loadUsers(),loadDevices(),loadAudit()])}
+async function loadUsers(){try{const r=await request("admin_list_users");$("usersList").innerHTML=r.users.map(u=>'<div class="item"><div><strong>'+escapeHtml(u.username)+'</strong><span class="small muted">'+(u.role==="admin"?"Administrator":"Standard · "+u.max_devices+" device limit")+' · '+(u.is_active?"Active":"Disabled")+'</span></div><div class="actions">'+(u.role==="user"?'<button class="btn '+(u.is_active?"danger":"secondary")+'" data-user="'+escapeHtml(u.user_id)+'" data-active="'+(!u.is_active)+'">'+(u.is_active?"Disable":"Enable")+'</button>':"")+'</div></div>').join("")||"No accounts yet";$("usersList").querySelectorAll("[data-user]").forEach(b=>b.onclick=async()=>{try{await request("admin_set_user_active",{userId:b.dataset.user,active:b.dataset.active==="true"});msg("Account updated.","good");await loadUsers()}catch(e){msg(e.message,"bad")}})}catch(e){$("usersList").textContent=e.message}}
+async function loadDevices(){try{const r=await request("admin_list_devices");$("devicesList").innerHTML=r.devices.map(d=>'<div class="item"><div><strong>'+escapeHtml(d.device_label||"Unnamed device")+'</strong><span class="small muted">'+escapeHtml(d.user_id)+' · '+escapeHtml(d.status)+' · '+new Date(d.created_at).toLocaleString()+'</span></div><div class="actions">'+(d.status!=="approved"?'<button class="btn" data-approve="'+escapeHtml(d.id)+'">Approve</button>':"")+(d.status!=="revoked"?'<button class="btn danger" data-revoke="'+escapeHtml(d.id)+'">Revoke</button>':"")+'</div></div>').join("")||"No devices have requested access";$("devicesList").querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>deviceAction("admin_approve_device",b.dataset.approve));$("devicesList").querySelectorAll("[data-revoke]").forEach(b=>b.onclick=()=>deviceAction("admin_revoke_device",b.dataset.revoke))}catch(e){$("devicesList").textContent=e.message}}
+async function deviceAction(action,id){try{await request(action,{deviceId:id});msg(action==="admin_approve_device"?"Device approved.":"Device access revoked.","good");await loadDevices()}catch(e){msg(e.message,"bad")}}
+async function loadAudit(){try{const r=await request("admin_audit_log");$("auditList").innerHTML=r.events.map(e=>'<div class="item"><div><strong>'+escapeHtml(e.event_type)+'</strong><span class="small muted">'+new Date(e.created_at).toLocaleString()+' · '+escapeHtml(e.target_user_id||"System")+'</span><div class="small muted">'+escapeHtml(JSON.stringify(e.metadata||{}))+'</div></div></div>').join("")||"No events yet"}catch(e){$("auditList").textContent=e.message}}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;msg("Signing in…");try{const r=await request("login",{username:$("loginUser").value.trim().toLowerCase(),password:$("loginPass").value,deviceKey,deviceLabel:getDeviceLabel(),bypassPassword:$("bypassPass").value},false);saveSession(r.session);accountRole=r.role;showSignedIn($("loginUser").value.trim(),r.role);$("loginPass").value="";$("bypassPass").value="";msg("Signed in successfully.","good")}catch(err){if(err.code==="device_pending")msg("Device approval requested. Ask your Solarion administrator to approve this browser, then sign in again.","bad");else msg(err.message,"bad")}finally{btn.disabled=false}});
+$("bootstrapForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;msg("Creating the first administrator…");try{const secret=$("bootSecret").value;const r=await request("bootstrap_admin",{username:$("adminUser").value.trim().toLowerCase(),password:$("adminPass").value},false,{"x-solarion-bootstrap-key":secret});$("bootstrapForm").reset();$("bootstrapPanel").classList.add("hidden");msg(r.message||"Administrator created. Sign in above.","good")}catch(err){msg(err.message,"bad")}finally{btn.disabled=false}});
+$("createUserForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;try{const r=await request("admin_create_user",{username:$("newUser").value.trim().toLowerCase(),password:$("newPass").value,maxDevices:Number($("maxDevices").value)});$("createUserForm").reset();msg("Created account: "+r.user.username,"good");await loadUsers()}catch(err){msg(err.message,"bad")}finally{btn.disabled=false}});
+$("logoutBtn").onclick=async()=>{try{if(session?.access_token)await fetch(PROJECT+"/auth/v1/logout",{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+session.access_token}})}catch{}clearSession();$("signedArea").classList.add("hidden");$("authArea").classList.remove("hidden");msg("Signed out.","good")};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["users","devices","audit"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab))});
+async function init(){deviceKey=getDeviceKey();const restored=await restoreSession();if(restored){const raw=JSON.parse(localStorage.getItem("solarion-auth-session")||"{}");showSignedIn(raw.user?.user_metadata?.username||"your account",accountRole);msg("Your session was restored and device access was verified.","good")}else msg("Ready. Sign in with your Solarion username and password.");}
+init();
+})();
 </script>
-</body>
-</html>
+</body></html>
