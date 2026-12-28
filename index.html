@@ -47,7 +47,7 @@ h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:0 0 8px}h2{font-si
   <section id="tab-users" class="panel"><h2>Create account</h2>
    <form id="createUserForm" class="grid">
     <div class="field"><label for="newUser">Username</label><input id="newUser" required minlength="3" maxlength="32" pattern="[a-z0-9][a-z0-9._-]{2,31}"></div>
-    <div class="field"><label for="newPass">Temporary password (12+ characters)</label><input id="newPass" type="password" required minlength="12" maxlength="128"></div>
+    <div class="field"><label for="newPass">Temporary password (8+ characters)</label><input id="newPass" type="password" required minlength="8" maxlength="128"></div>
     <div class="field"><label for="maxDevices">Maximum approved devices</label><select id="maxDevices"><option value="1">1 device</option><option value="2">2 devices</option><option value="3">3 devices</option><option value="4">4 devices</option><option value="5">5 devices</option><option value="10">10 devices</option></select></div>
     <div class="field" style="align-self:end"><button class="btn" type="submit">Create user</button></div>
    </form><h2 style="margin-top:24px">Accounts</h2><div id="usersList" class="muted">Loading…</div>
