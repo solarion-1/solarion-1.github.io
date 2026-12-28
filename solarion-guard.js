@@ -9,7 +9,7 @@
   function deny() {
     try {
       const target = location.pathname + location.search + location.hash;
-      if (target.startsWith("/dashboard/") || target.startsWith("/Blockbound/")) {
+      if (target.startsWith("/dashboard/") || target.startsWith("/Blockbound/") || target.startsWith("/Geometry_Dash/") || target.startsWith("/dadish/") || target.startsWith("/btd5/")) {
         localStorage.setItem("solarion-return-to", target);
       }
     } catch (_) {}
