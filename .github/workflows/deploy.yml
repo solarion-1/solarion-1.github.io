@@ -1,3 +1,4 @@
+
 name: Deploy Solarion Website
 
 on:
@@ -14,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: [self-hosted, Windows, X64]
+    runs-on: self-hosted
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -29,7 +30,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: [self-hosted, Windows, X64]
+    runs-on: self-hosted
     permissions:
       pages: write
       id-token: write
