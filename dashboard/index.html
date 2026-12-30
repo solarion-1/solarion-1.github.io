@@ -1,4 +1,85 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><title>Solarion Dashboard</title><style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#111b2f;--line:rgba(153,184,230,.16);--text:#edf4ff;--muted:#9aaac3;--cyan:#69e3ef;--violet:#9b8cff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(52,111,177,.22),transparent 34rem),radial-gradient(ellipse at 90% 15%,rgba(112,75,190,.17),transparent 30rem),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif}.shell{width:min(1160px,calc(100% - 36px));margin:auto}header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:900;letter-spacing:.14em}.brand span{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#07121b}nav{display:flex;gap:22px;color:var(--muted)}a{color:inherit;text-decoration:none}nav a:hover,.link:hover{color:var(--cyan)}.hero{padding:76px 0 48px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.76rem}.hero h1{font-size:clamp(3rem,8vw,5.7rem);line-height:.98;letter-spacing:-.065em;margin:14px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{max-width:660px;color:var(--muted);font-size:1.1rem}.primary{display:inline-block;margin-top:16px;padding:13px 20px;border-radius:11px;background:linear-gradient(105deg,var(--cyan),#a6a0ff);color:#07121b;font-weight:850}.sectionhead{margin:20px 0}.sectionhead h2{margin:0;font-size:1.65rem}.sectionhead p{margin:3px 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding-bottom:60px}.card{padding:22px;border:1px solid var(--line);border-radius:17px;background:rgba(17,27,47,.82);min-height:190px;display:flex;flex-direction:column;align-items:flex-start}.feature{grid-column:span 3;min-height:220px;background:linear-gradient(115deg,rgba(20,52,72,.95),rgba(30,27,65,.9));border-color:rgba(105,227,239,.3)}.icon{font-size:1.5rem}.card h3{margin:12px 0 5px;font-size:1.2rem}.card p{margin:0 0 15px;color:var(--muted);flex:1}.link{color:var(--cyan);font-weight:800}.tag{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.85rem}@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.feature{grid-column:span 2}}@media(max-width:480px){nav{gap:9px;font-size:.86rem}.grid{grid-template-columns:1fr}.feature{grid-column:span 1}.hero{padding-top:55px}}
-</style></head><body><div class="shell"><header><a class="brand" href="index.html"><span>S</span>SOLARION</a><nav><a href="#games">Games</a><a href="#projects">Projects</a><a href="https://github.com/solarion-1" target="_blank" rel="noopener">GitHub ↗</a></nav></header><main><section class="hero"><div class="eyebrow">Your Solarion hub</div><h1>Welcome to<br><em>your next adventure.</em></h1><p>Launch games, explore projects, and pick up where curiosity takes you. Your games library now lives inside the dashboard.</p><a class="primary" href="../arcade.html">Open the full game library ↗</a></section><section id="games"><div class="sectionhead"><h2>Game library</h2><p>One searchable collection for all supported game types.</p></div><div class="grid"><article class="card feature"><div class="icon">🎮</div><div class="tag">Solarion Arcade</div><h3>Thousands of games. One place.</h3><p>Search and launch the browser-game catalog here. HTML, Flash, and emulated collections will be integrated into this same library as their game files are added and verified.</p><a class="link" href="../arcade.html">Browse the game library →</a></article></div></section><section id="projects"><div class="sectionhead"><h2>Other projects</h2><p>Explore the rest of Solarion.</p></div><div class="grid"><article class="card"><div class="icon">◈</div><div class="tag">Software</div><h3>Solarion Browser</h3><p>A desktop browser project focused on useful features and efficient performance.</p><a class="link" href="https://github.com/solarion-1/solarion-browser" target="_blank" rel="noopener">Repository ↗</a></article><article class="card"><div class="icon">▦</div><div class="tag">Game</div><h3>Blockbound</h3><p>Explore, build, craft, and survive in a browser-based voxel world.</p><a class="link" href="https://solarion-1.github.io/Blockbound/" target="_blank" rel="noopener">Play Blockbound ↗</a></article><article class="card"><div class="icon">◆</div><div class="tag">Game</div><h3>Geometry Dash</h3><p>Jump, fly, and dodge through rhythm-based levels.</p><a class="link" href="https://solarion-1.github.io/Geometry_Dash/" target="_blank" rel="noopener">Play Geometry Dash ↗</a></article><article class="card"><div class="icon">🥕</div><div class="tag">Game</div><h3>Dadish</h3><p>A radish dad platforming adventure.</p><a class="link" href="https://solarion-1.github.io/dadish/" target="_blank" rel="noopener">Play Dadish ↗</a></article><article class="card"><div class="icon">🎈</div><div class="tag">Game</div><h3>Bloons TD 5</h3><p>Build defenses and take on waves of bloons.</p><a class="link" href="https://solarion-1.github.io/btd5/" target="_blank" rel="noopener">Play Bloons TD 5 ↗</a></article></div></section></main><footer>© <span id="year"></span> Solarion · Built with curiosity.</footer></div><script>document.getElementById("year").textContent=new Date().getFullYear()</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>Solarion Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111b2f;--line:rgba(153,184,230,.16);--text:#edf4ff;--muted:#9aaac3;--cyan:#69e3ef;--violet:#9b8cff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(52,111,177,.22),transparent 34rem),radial-gradient(ellipse at 90% 15%,rgba(112,75,190,.17),transparent 30rem),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif}
+.shell{width:min(1160px,calc(100% - 36px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:.14em}
+.brand span{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#07121b}
+nav{display:flex;gap:22px;color:var(--muted)}
+a{color:inherit;text-decoration:none}
+nav a:hover,.link:hover{color:var(--cyan)}
+.hero{padding:76px 0 48px}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.76rem}
+.hero h1{font-size:clamp(3rem,8vw,5.7rem);line-height:.98;letter-spacing:-.065em;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero p{max-width:660px;color:var(--muted);font-size:1.1rem}
+.primary{display:inline-block;margin-top:16px;padding:13px 20px;border-radius:11px;background:linear-gradient(105deg,var(--cyan),#a6a0ff);color:#07121b;font-weight:850}
+.sectionhead{margin:20px 0}
+.sectionhead h2{margin:0;font-size:1.65rem}
+.sectionhead p{margin:3px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding-bottom:46px}
+.card{padding:22px;border:1px solid var(--line);border-radius:17px;background:rgba(17,27,47,.82);min-height:190px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(105,227,239,.45);background:rgba(22,36,60,.95)}
+.feature{grid-column:span 3;min-height:190px;background:linear-gradient(115deg,rgba(20,52,72,.95),rgba(30,27,65,.9));border-color:rgba(105,227,239,.3)}
+.icon{font-size:1.5rem}
+.card h3{margin:12px 0 5px;font-size:1.2rem}
+.card p{margin:0 0 15px;color:var(--muted);flex:1}
+.link{color:var(--cyan);font-weight:800}
+.tag{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.85rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.feature{grid-column:span 2}}
+@media(max-width:480px){nav{gap:9px;font-size:.86rem}.grid{grid-template-columns:1fr}.feature{grid-column:span 1}.hero{padding-top:55px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+<a class="brand" href="index.html"><span>S</span>SOLARION</a>
+<nav><a href="#games">Games</a><a href="#projects">Projects</a><a href="https://github.com/solarion-1" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="eyebrow">Your Solarion hub</div>
+<h1>Welcome to<br><em>your next adventure.</em></h1>
+<p>All your games in one place. Pick a game below or open the full searchable arcade library.</p>
+<a class="primary" href="../arcade.html">Open the full game library ↗</a>
+</section>
+<section id="games">
+<div class="sectionhead"><h2>Games</h2><p>Every game currently linked from Solarion, ready to launch.</p></div>
+<div class="grid">
+<article class="card feature"><div class="icon">🎮</div><div class="tag">Solarion Arcade</div><h3>Full Game Library</h3><p>Search the larger browser-game catalog and discover more games.</p><a class="link" href="../arcade.html">Browse all arcade games →</a></article>
+<article class="card"><div class="icon">🔢</div><div class="tag">Puzzle</div><h3>2048</h3><p>Combine matching tiles to reach 2048.</p><a class="link" href="../games/2048.html">Play 2048 →</a></article>
+<article class="card"><div class="icon">🐍</div><div class="tag">Arcade</div><h3>Snake</h3><p>Eat, grow, and avoid running into yourself.</p><a class="link" href="../games/snake.html">Play Snake →</a></article>
+<article class="card"><div class="icon">🧱</div><div class="tag">Arcade</div><h3>Tetris</h3><p>Clear lines by fitting falling blocks together.</p><a class="link" href="../games/tetris.html">Play Tetris →</a></article>
+<article class="card"><div class="icon">🏓</div><div class="tag">Arcade</div><h3>Pong</h3><p>Outplay the opponent in this classic paddle game.</p><a class="link" href="../games/pong.html">Play Pong →</a></article>
+<article class="card"><div class="icon">🧱</div><div class="tag">Arcade</div><h3>Breakout</h3><p>Smash through the brick wall and keep the ball alive.</p><a class="link" href="../games/breakout.html">Play Breakout →</a></article>
+<article class="card"><div class="icon">💣</div><div class="tag">Puzzle</div><h3>Minesweeper</h3><p>Clear the board without hitting a mine.</p><a class="link" href="../games/minesweeper.html">Play Minesweeper →</a></article>
+<article class="card"><div class="icon">🧠</div><div class="tag">Puzzle</div><h3>Memory</h3><p>Match pairs of cards using your memory.</p><a class="link" href="../games/memory.html">Play Memory →</a></article>
+<article class="card"><div class="icon">⭕</div><div class="tag">Board</div><h3>Tic-Tac-Toe</h3><p>Get three in a row against your opponent.</p><a class="link" href="../games/tic-tac-toe.html">Play Tic-Tac-Toe →</a></article>
+<article class="card"><div class="icon">🔨</div><div class="tag">Arcade</div><h3>Whack-a-Mole</h3><p>Test your reflexes and hit as many moles as you can.</p><a class="link" href="../games/whack-a-mole.html">Play Whack-a-Mole →</a></article>
+<article class="card"><div class="icon">🥕</div><div class="tag">Platformer</div><h3>Dadish</h3><p>A radish dad platforming adventure.</p><a class="link" href="https://solarion-1.github.io/dadish/" target="_blank" rel="noopener">Play Dadish ↗</a></article>
+<article class="card"><div class="icon">🎈</div><div class="tag">Tower Defense</div><h3>Bloons TD 5</h3><p>Build defenses and take on waves of bloons.</p><a class="link" href="https://solarion-1.github.io/btd5/" target="_blank" rel="noopener">Play Bloons TD 5 ↗</a></article>
+<article class="card"><div class="icon">◆</div><div class="tag">Platformer</div><h3>Geometry Dash</h3><p>Jump, fly, and dodge through rhythm-based levels.</p><a class="link" href="https://solarion-1.github.io/Geometry_Dash/" target="_blank" rel="noopener">Play Geometry Dash ↗</a></article>
+</div>
+</section>
+<section id="projects">
+<div class="sectionhead"><h2>Other projects</h2><p>Explore the rest of Solarion.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">◈</div><div class="tag">Software</div><h3>Solarion Browser</h3><p>A desktop browser project focused on useful features and efficient performance.</p><a class="link" href="https://github.com/solarion-1/solarion-browser" target="_blank" rel="noopener">Repository ↗</a></article>
+<article class="card"><div class="icon">▦</div><div class="tag">Game</div><h3>Blockbound</h3><p>Explore, build, craft, and survive in a browser-based voxel world.</p><a class="link" href="https://solarion-1.github.io/Blockbound/" target="_blank" rel="noopener">Play Blockbound ↗</a></article>
+</div>
+</section>
+</main>
+<footer>© <span id="year"></span> Solarion · Built with curiosity.</footer>
+</div>
+<script>document.getElementById("year").textContent=new Date().getFullYear()</script>
+</body>
+</html>
