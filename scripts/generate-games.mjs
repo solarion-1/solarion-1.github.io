@@ -149,10 +149,6 @@ function titleOf(file) {
 
   value = value.replace(/\bv(\d+(?:\.\d+)*)\b/gi, "v$1");
   value = value.split(" ").map(token => {
-    const lower = token.toLowerCase();
-    const acronyms = {
-      ado fai: "ADOFAI"
-    };
     if (/^(td|nes|snes|n64|gba|gbc|ps1|ps2|ps3|xbox|ds|3ds|3d|2d|io|rpg|fps|fnf|fifa|nba|nfl|nhl|wwe|gta|cod|bmx|smb|snes|sms|sotn)$/i.test(token)) return token.toUpperCase();
     if (/^\d+(?:\.\d+)*$/.test(token)) return token;
     if (/^v\d/i.test(token)) return "v" + token.slice(1);
@@ -160,8 +156,10 @@ function titleOf(file) {
   }).join(" ");
 
   if (/^[a-z0-9]+$/i.test(raw)) {
-    const parts = splitCompound(raw.replace(/\d+(?:\.\d+)*/g, " "));
-    if (parts) value = parts.map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+    const alpha = raw.replace(/\d+(?:\.\d+)*/g, "");
+    const numbers = raw.match(/\d+(?:\.\d+)*/g) || [];
+    const parts = splitCompound(alpha);
+    if (parts) value = parts.map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ") + (numbers.length ? " " + numbers.join(" ") : "");
   }
   value = value.replace(/\bPacman\b/gi, "Pac-Man")
     .replace(/\bPokemon\b/gi, "Pokémon")
