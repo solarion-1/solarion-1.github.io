@@ -9,46 +9,61 @@
 :root{color-scheme:dark;--bg:#080d18;--panel:#111b2f;--line:rgba(153,184,230,.16);--text:#edf4ff;--muted:#9aaac3;--cyan:#69e3ef;--violet:#9b8cff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(52,111,177,.2),transparent 35rem),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
 .shell{width:min(1200px,calc(100% - 32px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}a{color:var(--cyan);text-decoration:none}.brand{font-weight:900;letter-spacing:.12em;color:var(--text)}.back{color:var(--muted)}.hero{padding:42px 0 25px}.eyebrow{color:var(--cyan);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}h1{font-size:clamp(2.4rem,6vw,4.5rem);letter-spacing:-.06em;line-height:1;margin:12px 0}.hero p{color:var(--muted);max-width:680px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.tools input,.tools select{background:#101a2c;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit}.tools input{flex:1;min-width:220px}.count{color:var(--muted);margin:10px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px;padding-bottom:50px}.game{border:1px solid var(--line);background:rgba(17,27,47,.82);border-radius:14px;padding:16px;min-height:116px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}.game:hover{border-color:rgba(105,227,239,.55);transform:translateY(-2px)}.game strong{font-size:1rem;overflow-wrap:anywhere}.game small{color:var(--muted)}button{border:0;border-radius:9px;background:linear-gradient(105deg,var(--cyan),#a6a0ff);color:#07121b;font:inherit;font-weight:800;padding:9px 12px;cursor:pointer}
-.viewer{display:none;position:fixed;inset:0;background:#050912;z-index:5;flex-direction:column}.viewer.active{display:flex}.viewerbar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#101a2c;border-bottom:1px solid var(--line)}.viewerbar strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.viewerbar a{white-space:nowrap}.viewer iframe{border:0;flex:1;width:100%;background:#000}.empty{color:var(--muted);padding:25px}
-@media(max-width:600px){.viewerbar{gap:8px}.viewerbar a{font-size:.85rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.tools input,.tools select{background:#101a2c;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit}.tools input{flex:1;min-width:220px}.count{color:var(--muted);margin:10px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px;padding-bottom:20px}.game{border:1px solid var(--line);background:rgba(17,27,47,.82);border-radius:14px;padding:16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}.game:hover{border-color:rgba(105,227,239,.55);transform:translateY(-2px)}.game strong{font-size:1rem;overflow-wrap:anywhere}.game small{color:var(--muted)}button{border:0;border-radius:9px;background:linear-gradient(105deg,var(--cyan),#a6a0ff);color:#07121b;font:inherit;font-weight:800;padding:9px 12px;cursor:pointer}.game-actions{display:flex;gap:8px;align-items:center}.play{flex:1;text-align:center;border-radius:9px;background:linear-gradient(105deg,var(--cyan),#a6a0ff);color:#07121b;font-weight:800;padding:9px 12px}.favorite{background:#1b2940;color:#ffd76a;border:1px solid var(--line);font-size:1.1rem;padding:7px 11px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}.tabs button{background:#17243a;color:var(--muted);border:1px solid var(--line)}.tabs button.active{background:var(--cyan);color:#07121b}.pager{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 0 48px}.pager button:disabled{opacity:.35;cursor:not-allowed}.empty{color:var(--muted);padding:25px}.notice{color:var(--muted);font-size:.85rem;margin:0 0 18px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game{padding:12px}.pager{padding-bottom:32px}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header><a class="brand" href="/">SOLARION</a><a class="back" href="/">← Back to dashboard</a></header>
 <main>
-<section class="hero"><div class="eyebrow">Solarion Arcade</div><h1>Pick a game.<br>Press play.</h1><p>Browse a large collection of browser games. Search by name, then open each game directly in a new tab.</p></section>
-<div class="tools"><input id="search" type="search" placeholder="Search games…" autocomplete="off" aria-label="Search games"><select id="letter" aria-label="Filter games by starting letter"><option value="">All games</option></select></div>
+<section class="hero"><div class="eyebrow">Solarion Arcade</div><h1>Pick a game.<br>Press play.</h1><p>Explore the library, save favorites, and keep track of what you have played.</p></section>
+<div class="tools"><input id="search" type="search" placeholder="Search games…" autocomplete="off" aria-label="Search games"><select id="letter" aria-label="Filter games by starting letter"><option value="">All letters</option></select><button id="random" type="button">🎲 Random game</button></div>
+<div class="tabs" aria-label="Game library views"><button type="button" class="active" data-view="all">All games</button><button type="button" data-view="favorites">★ Favorites</button><button type="button" data-view="recent">Recently played</button></div>
+<p class="notice">Favorites and recently played games are saved on this device in this browser.</p>
 <p class="count" id="count">Loading game catalog…</p><section class="grid" id="games" aria-live="polite"></section>
+<div class="pager"><button id="previous" type="button" disabled>← Previous</button><span id="pageLabel">Page 1</span><button id="next" type="button" disabled>Next →</button></div>
 </main>
 </div>
 <script>
 const grid=document.getElementById("games"),search=document.getElementById("search"),letter=document.getElementById("letter"),count=document.getElementById("count");
-let entries=[];
+const previous=document.getElementById("previous"),next=document.getElementById("next"),pageLabel=document.getElementById("pageLabel");
+const PAGE_SIZE=60;
+let entries=[],view="all",page=0;
+function readList(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[]}catch(_){return[]}}
+function writeList(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(_){}}
+function favorites(){return new Set(readList("solarion-arcade-favorites"))}
+function recent(){return readList("solarion-arcade-recent")}
+function recordPlay(game){const list=recent().filter(item=>item.url!==game.url);list.unshift({title:game.title,url:game.url});writeList("solarion-arcade-recent",list.slice(0,40))}
+function setFavorite(game){const list=[...favorites()];const index=list.indexOf(game.url);if(index>=0)list.splice(index,1);else list.push(game.url);writeList("solarion-arcade-favorites",list);render()}
 function render(){
- const q=search.value.trim().toLowerCase(),l=letter.value;
- const shown=entries.filter(game=>game.title.toLowerCase().includes(q)&&(!l||game.title.toUpperCase().startsWith(l)));
- count.textContent=shown.length.toLocaleString()+" games"+(q||l?" found":" available");
- grid.replaceChildren();
- const frag=document.createDocumentFragment();
- shown.forEach(game=>{
+ const q=search.value.trim().toLowerCase(),l=letter.value,favs=favorites(),history=recent();
+ let shown=entries.filter(game=>game.title.toLowerCase().includes(q)&&(!l||game.title.toUpperCase().startsWith(l)));
+ if(view==="favorites")shown=shown.filter(game=>favs.has(game.url));
+ if(view==="recent"){const order=new Map(history.map((item,index)=>[item.url,index]));shown=shown.filter(game=>order.has(game.url)).sort((a,b)=>order.get(a.url)-order.get(b.url))}
+ const pages=Math.max(1,Math.ceil(shown.length/PAGE_SIZE));page=Math.min(page,pages-1);
+ count.textContent=shown.length.toLocaleString()+" games"+(view==="favorites"?" saved":view==="recent"?" in your history":q||l?" found":" available");
+ grid.replaceChildren();const frag=document.createDocumentFragment();
+ shown.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).forEach(game=>{
   const card=document.createElement("article");card.className="game";
   const name=document.createElement("strong");name.textContent=game.title;
-  const meta=document.createElement("small");meta.textContent="Individual game page";
-  const link=document.createElement("a");link.href=game.url;link.textContent="Play";
-  link.style.cssText="display:block;text-align:center;border-radius:9px;background:linear-gradient(105deg,var(--cyan),#a6a0ff);color:#07121b;font-weight:800;padding:9px 12px";
-  card.append(name,meta,link);frag.append(card);
+  const meta=document.createElement("small");meta.textContent=favs.has(game.url)?"★ Saved to favorites":"Individual game page";
+  const actions=document.createElement("div");actions.className="game-actions";
+  const link=document.createElement("a");link.className="play";link.href=game.url;link.textContent="Play";link.addEventListener("click",()=>recordPlay(game));
+  const star=document.createElement("button");star.className="favorite";star.type="button";star.title=favs.has(game.url)?"Remove from favorites":"Add to favorites";star.setAttribute("aria-label",star.title);star.textContent=favs.has(game.url)?"★":"☆";star.addEventListener("click",()=>setFavorite(game));
+  actions.append(link,star);card.append(name,meta,actions);frag.append(card);
  });
  grid.append(frag);
- if(!shown.length)grid.innerHTML='<p class="empty">No games match that search.</p>';
+ if(!shown.length){const empty=document.createElement("p");empty.className="empty";empty.textContent=view==="favorites"?"No favorites yet. Press ☆ on a game to save it.":view==="recent"?"You have not played any games from this library yet.":"No games match that search.";grid.append(empty)}
+ pageLabel.textContent="Page "+(page+1)+" of "+pages;previous.disabled=page===0;next.disabled=page>=pages-1;
 }
-search.addEventListener("input",render);letter.addEventListener("change",render);
+search.addEventListener("input",()=>{page=0;render()});letter.addEventListener("change",()=>{page=0;render()});
+document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>{view=button.dataset.view;page=0;document.querySelectorAll("[data-view]").forEach(item=>item.classList.toggle("active",item===button));render()}));
+previous.addEventListener("click",()=>{page=Math.max(0,page-1);render()});next.addEventListener("click",()=>{page++;render()});
+document.getElementById("random").addEventListener("click",()=>{const pool=entries.filter(game=>game.title.toLowerCase().includes(search.value.trim().toLowerCase())&&(!letter.value||game.title.toUpperCase().startsWith(letter.value)));if(!pool.length){count.textContent="No games match your filters.";return}const game=pool[Math.floor(Math.random()*pool.length)];recordPlay(game);location.href=game.url});
 fetch("/games/catalog.json").then(r=>{if(!r.ok)throw new Error("Generated game catalog is missing");return r.json()}).then(games=>{
- entries=games;
- const letters=[...new Set(entries.map(game=>game.title.charAt(0).toUpperCase()).filter(x=>/[A-Z0-9]/.test(x)))].sort();
- letters.forEach(x=>{const option=document.createElement("option");option.value=x;option.textContent=x;letter.append(option)});
- render();
+ entries=games;const letters=[...new Set(entries.map(game=>game.title.charAt(0).toUpperCase()).filter(x=>/[A-Z0-9]/.test(x)))].sort();
+ letters.forEach(x=>{const option=document.createElement("option");option.value=x;option.textContent=x;letter.append(option)});render();
 }).catch(error=>{count.textContent="Could not load the game catalog.";grid.innerHTML='<p class="empty">Game pages are being prepared. Please refresh shortly.</p>';console.error(error)});
 </script>
 </body>
