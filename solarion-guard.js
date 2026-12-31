@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const HOME = "https://solarion-1.github.io/";
+  const HOME = "https://solarion-1.github.io/launcher/";
   const PROJECT = "https://qyjbzaqneutclbkhapdo.supabase.co";
   const API = PROJECT + "/functions/v1/solarion-auth";
   const KEY = "sb_publishable_ssCc9jA95xjKq-kjcBOClQ_j1VKel8t";
