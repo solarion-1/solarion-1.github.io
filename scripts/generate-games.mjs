@@ -176,6 +176,8 @@ function normalizedIdentity(file) {
   value = value.replace(/\s*\((?:1|2)\)\s*$/i, "");
   value = value.replace(/[^a-z0-9.]/gi, "").toLowerCase();
   const aliases = {
+    "btd5": "bloonstd5",
+    "bloonstd5": "bloonstd5",
     "eaglercraftbeta13offline": "eaglercraftbeta13offline",
     "eaglercraftbeta1.3offline": "eaglercraftbeta13offline",
     "heartandsoul121": "heartandsoul121",
