@@ -16,7 +16,7 @@
 </head>
 <body>
 <div class="shell">
-<header><a class="brand" href="/dashboard/">SOLARION</a><a class="back" href="/dashboard/">← Back to dashboard</a></header>
+<header><a class="brand" href="/">SOLARION</a><a class="back" href="/dashboard/">← Back to dashboard</a></header>
 <main>
 <section class="hero"><div class="eyebrow">Solarion Arcade</div><h1>Pick a game.<br>Press play.</h1><p>Browse a large collection of browser games. Search by name, then open each game directly in a new tab.</p></section>
 <div class="tools"><input id="search" type="search" placeholder="Search games…" autocomplete="off" aria-label="Search games"><select id="letter" aria-label="Filter games by starting letter"><option value="">All games</option></select></div>
@@ -25,7 +25,7 @@
 </div>
 <script>
 const CATALOG_URL="https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main/games.js";
-const GAME_BASE="https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main/UGS-Files/";
+const GAME_BASE="https://raw.githack.com/bubbls/ugs-singlefile/main/UGS-Files/";
 const grid=document.getElementById("games"),search=document.getElementById("search"),letter=document.getElementById("letter"),count=document.getElementById("count");
 
 let entries=[];
