@@ -39,10 +39,21 @@ nav a:hover,.link:hover{color:var(--cyan)}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.85rem}
 @media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.feature{grid-column:span 2}}
 @media(max-width:480px){nav{gap:9px;font-size:.86rem}.grid{grid-template-columns:1fr}.feature{grid-column:span 1}.hero{padding-top:55px}}
+
+/* First-visit orientation */
+.welcome-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(3,7,15,.82);backdrop-filter:blur(12px)}
+.welcome-overlay[hidden]{display:none}
+.welcome-panel{width:min(560px,100%);padding:30px;border:1px solid rgba(105,227,239,.35);border-radius:22px;background:linear-gradient(145deg,#14243b,#11152b);box-shadow:0 24px 90px #0009}
+.welcome-panel .eyebrow{margin-bottom:8px}.welcome-panel h2{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.08;margin:8px 0 12px}.welcome-panel p{color:var(--muted)}
+.welcome-panel ul{padding-left:20px;color:var(--muted)}.welcome-panel li{padding:3px 0}
+.welcome-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.welcome-actions button{border:0;border-radius:11px;padding:12px 18px;background:linear-gradient(105deg,var(--cyan),#a6a0ff);color:#07121b;font:inherit;font-weight:850;cursor:pointer}
+.welcome-actions a{color:var(--muted);font-weight:700}
+@media(prefers-reduced-motion:no-preference){.welcome-panel{animation:welcome-in .22s ease-out}@keyframes welcome-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 <script src="/solarion-guard.js"></script>
 </head>
-<body>
+<body>\n<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeDescription" hidden>\n  <section class="welcome-panel">\n    <div class="eyebrow">Welcome to Solarion</div>\n    <h2 id="welcomeTitle">Explore, experiment, and create.</h2>\n    <p id="welcomeDescription">Solarion is a collection of interactive experiences and digital projects. Different activities can offer opportunities to practice reasoning, planning, pattern recognition, coordination, and creativity.</p>\n    <ul><li>Explore puzzles, strategy experiences, and entertainment games.</li><li>Try creative projects and learn by experimenting.</li><li>Choose activities that fit your interests and the rules of your environment.</li></ul>\n    <div class="welcome-actions"><button type="button" id="welcomeContinue">Continue to Solarion</button><a href="/terms.html">Learning &amp; responsible use</a></div>\n  </section>\n</div>
 <div class="shell">
 <header>
 <a class="brand" href="/"><span>S</span>SOLARION</a>
@@ -53,7 +64,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <div class="eyebrow">Your Solarion hub</div>
 <h1>Think. Explore.<br><em>Build something.</em></h1>
 <p>A collection of interactive experiences and digital projects. Explore, experiment, practice useful skills, and follow your curiosity.</p>
-<a class="primary" href="/arcade.html">Explore the activity library ↗</a>
+<a class="primary" href="/activities.html">Explore the activity library ↗</a>
 </section>
 <section class="intro" aria-labelledby="approach-title">
 <h2 id="approach-title">Learning through interaction</h2>
@@ -87,6 +98,16 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </main>
 <footer>© <span id="year"></span> Solarion · Built with curiosity. · <a href="/terms.html">Learning &amp; Responsible Use</a></footer>
 </div>
-<script>document.getElementById("year").textContent=new Date().getFullYear()</script>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+(function(){
+ const overlay=document.getElementById("welcomeOverlay"),button=document.getElementById("welcomeContinue");
+ let seen=false;try{seen=localStorage.getItem("solarion-welcome-seen-v1")==="yes"}catch(_){}
+ if(!seen){overlay.hidden=false;button.focus()}
+ function close(){overlay.hidden=true;try{localStorage.setItem("solarion-welcome-seen-v1","yes")}catch(_){}}
+ button.addEventListener("click",close);
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!overlay.hidden)close()});
+})();
+</script>
 </body>
 </html>
