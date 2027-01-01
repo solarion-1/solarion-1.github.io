@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<title>Solarion</title>
+<title>Solarion | Interactive Activity Library</title>
 <style>
 :root{color-scheme:dark;--bg:#080d18;--panel:#111b2f;--line:rgba(153,184,230,.16);--text:#edf4ff;--muted:#9aaac3;--cyan:#69e3ef;--violet:#9b8cff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(52,111,177,.2),transparent 35rem),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
@@ -17,11 +17,11 @@
 <div class="shell">
 <header><a class="brand" href="/">SOLARION</a><a class="back" href="/">← Back to dashboard</a></header>
 <main>
-<section class="hero"><div class="eyebrow">Solarion</div><h1>Pick a game.<br>Press play.</h1><p>Explore the library, save favorites, and keep track of what you have played.</p></section>
-<div class="tools"><input id="search" type="search" placeholder="Search games…" autocomplete="off" aria-label="Search games"><select id="letter" aria-label="Filter games by starting letter"><option value="">All letters</option></select><button id="random" type="button">🎲 Random game</button></div>
-<div class="tabs" aria-label="Game library views"><button type="button" class="active" data-view="all">All games</button><button type="button" data-view="favorites">★ Favorites</button><button type="button" data-view="recent">Recently played</button></div>
-<p class="notice">Favorites and recently played games are saved on this device in this browser.</p>
-<p class="count" id="count">Loading game catalog…</p><section class="grid" id="games" aria-live="polite"></section>
+<section class="hero"><div class="eyebrow">Explore · Practice · Play</div><h1>Explore the<br>activity library.</h1><p>Browse interactive experiences, including puzzles, strategy challenges, and entertainment games. Save favorites and keep track of what you have tried.</p></section>
+<div class="tools"><input id="search" type="search" placeholder="Search activities…" autocomplete="off" aria-label="Search activities"><select id="letter" aria-label="Filter activities by starting letter"><option value="">All letters</option></select><button id="random" type="button">🎲 Random activity</button></div>
+<div class="tabs" aria-label="Activity library views"><button type="button" class="active" data-view="all">All activities</button><button type="button" data-view="favorites">★ Favorites</button><button type="button" data-view="recent">Recently played</button></div>
+<p class="notice">Favorites and recently played items are saved on this device in this browser. Individual listings identify the game or experience being opened.</p>
+<p class="count" id="count">Loading activity catalog…</p><section class="grid" id="games" aria-live="polite"></section>
 <div class="pager"><button id="previous" type="button" disabled>← Previous</button><span id="pageLabel">Page 1</span><button id="next" type="button" disabled>Next →</button></div>
 </main>
 </div>
@@ -42,29 +42,29 @@ function render(){
  if(view==="favorites")shown=shown.filter(game=>favs.has(game.url));
  if(view==="recent"){const order=new Map(history.map((item,index)=>[item.url,index]));shown=shown.filter(game=>order.has(game.url)).sort((a,b)=>order.get(a.url)-order.get(b.url))}
  const pages=Math.max(1,Math.ceil(shown.length/PAGE_SIZE));page=Math.min(page,pages-1);
- count.textContent=shown.length.toLocaleString()+" games"+(view==="favorites"?" saved":view==="recent"?" in your history":q||l?" found":" available");
+ count.textContent=shown.length.toLocaleString()+" activities"+(view==="favorites"?" saved":view==="recent"?" in your history":q||l?" found":" available");
  grid.replaceChildren();const frag=document.createDocumentFragment();
  shown.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).forEach(game=>{
   const card=document.createElement("article");card.className="game";
   const name=document.createElement("strong");name.textContent=game.title;
-  const meta=document.createElement("small");meta.textContent=favs.has(game.url)?"★ Saved to favorites":"Individual game page";
+  const meta=document.createElement("small");meta.textContent=favs.has(game.url)?"★ Saved to favorites":"Interactive browser experience";
   const actions=document.createElement("div");actions.className="game-actions";
-  const link=document.createElement("a");link.className="play";link.href=game.url;link.textContent="Play";link.addEventListener("click",()=>recordPlay(game));
+  const link=document.createElement("a");link.className="play";link.href=game.url;link.textContent="Open";link.addEventListener("click",()=>recordPlay(game));
   const star=document.createElement("button");star.className="favorite";star.type="button";star.title=favs.has(game.url)?"Remove from favorites":"Add to favorites";star.setAttribute("aria-label",star.title);star.textContent=favs.has(game.url)?"★":"☆";star.addEventListener("click",()=>setFavorite(game));
   actions.append(link,star);card.append(name,meta,actions);frag.append(card);
  });
  grid.append(frag);
- if(!shown.length){const empty=document.createElement("p");empty.className="empty";empty.textContent=view==="favorites"?"No favorites yet. Press ☆ on a game to save it.":view==="recent"?"You have not played any games from this library yet.":"No games match that search.";grid.append(empty)}
+ if(!shown.length){const empty=document.createElement("p");empty.className="empty";empty.textContent=view==="favorites"?"No favorites yet. Press ☆ on an activity to save it.":view==="recent"?"You have not opened any items from this library yet.":"No activities match that search.";grid.append(empty)}
  pageLabel.textContent="Page "+(page+1)+" of "+pages;previous.disabled=page===0;next.disabled=page>=pages-1;
 }
 search.addEventListener("input",()=>{page=0;render()});letter.addEventListener("change",()=>{page=0;render()});
 document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>{view=button.dataset.view;page=0;document.querySelectorAll("[data-view]").forEach(item=>item.classList.toggle("active",item===button));render()}));
 previous.addEventListener("click",()=>{page=Math.max(0,page-1);render()});next.addEventListener("click",()=>{page++;render()});
-document.getElementById("random").addEventListener("click",()=>{const pool=entries.filter(game=>game.title.toLowerCase().includes(search.value.trim().toLowerCase())&&(!letter.value||game.title.toUpperCase().startsWith(letter.value)));if(!pool.length){count.textContent="No games match your filters.";return}const game=pool[Math.floor(Math.random()*pool.length)];recordPlay(game);location.href=game.url});
-fetch("/games/catalog.json").then(r=>{if(!r.ok)throw new Error("Generated game catalog is missing");return r.json()}).then(games=>{
+document.getElementById("random").addEventListener("click",()=>{const pool=entries.filter(game=>game.title.toLowerCase().includes(search.value.trim().toLowerCase())&&(!letter.value||game.title.toUpperCase().startsWith(letter.value)));if(!pool.length){count.textContent="No activities match your filters.";return}const game=pool[Math.floor(Math.random()*pool.length)];recordPlay(game);location.href=game.url});
+fetch("/games/catalog.json").then(r=>{if(!r.ok)throw new Error("Generated activity catalog is missing");return r.json()}).then(games=>{
  entries=games;const letters=[...new Set(entries.map(game=>game.title.charAt(0).toUpperCase()).filter(x=>/[A-Z0-9]/.test(x)))].sort();
  letters.forEach(x=>{const option=document.createElement("option");option.value=x;option.textContent=x;letter.append(option)});render();
-}).catch(error=>{count.textContent="Could not load the game catalog.";grid.innerHTML='<p class="empty">Game pages are being prepared. Please refresh shortly.</p>';console.error(error)});
+}).catch(error=>{count.textContent="Could not load the activity catalog.";grid.innerHTML='<p class="empty">The activity pages are being prepared. Please refresh shortly.</p>';console.error(error)});
 </script>
 </body>
 </html>
