@@ -50,8 +50,8 @@ function restrictionFor(now) {
   // Outside the listed school year, Solarion is available.
   if (day < "2026-08-06" || day > "2027-05-27") return null;
 
-  // Holidays and professional-development days are available all day.
-  if (isHoliday(day) || isProfessionalDevelopment(day)) return null;
+  // Holidays, professional-development days, and digital-learning days are available all day.
+  if (isHoliday(day) || isProfessionalDevelopment(day) || ["2026-10-16", "2027-03-12"].includes(day)) return null;
 
   // Early-release days: unavailable from 9:00 AM until 1:30 PM.
   if (["2026-09-04", "2026-12-18", "2027-05-27"].includes(day)) {
