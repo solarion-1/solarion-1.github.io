@@ -26,7 +26,13 @@ for (const file of htmlFiles) {
   for (const match of html.matchAll(linkPattern)) {
     const value = match[1].trim();
     if (!value || /^(?:https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(value)) continue;
-    const clean = decodeURIComponent(value.split("?")[0]);
+    let clean;
+    try {
+      clean = decodeURIComponent(value.split("?")[0]);
+    } catch {
+      missing.push({ from: path.relative(root, file), target: value, original: value + " (invalid URL encoding)" });
+      continue;
+    }
     const target = path.resolve(path.dirname(file), clean.startsWith("/") ? "." + clean : clean);
     if (checked.has(target)) continue;
     checked.add(target);
