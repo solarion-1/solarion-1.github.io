@@ -22,6 +22,9 @@ jobs:
       - name: Generate one HTML page for every game
         run: node scripts/generate-games.mjs
 
+      - name: Validate generated site files and local links
+        run: node scripts/check-site.mjs
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
