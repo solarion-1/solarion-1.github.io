@@ -13,7 +13,7 @@ h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:0 0 8px}h2{font-si
 </style>
 </head>
 <body><main class="wrap">
-<header><div class="brand"><b>S</b>SOLARION</div><a class="muted" href="https://solarion-1.github.io/">Home ↗</a></header>
+<header><div class="brand"><b>S</b>SOLARION</div><a class="muted" href="/">Home ↗</a></header>
 <h1>Sign in to Solarion</h1><p class="sub">Use your Solarion account to continue. Administrators can manage accounts and registered devices here.</p>
 <div id="message" class="status" role="status" aria-live="polite">Connecting to Solarion authentication…</div>
 <section id="authArea" class="grid">
@@ -38,7 +38,7 @@ h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:0 0 8px}h2{font-si
 </section>
 <section id="signedArea" class="hidden">
  <div class="panel" style="text-align:center"><h2>You're signed in!</h2><p>Your Solarion account is verified. Launch your dashboard below.</p><button class="btn" id="launchSolarion" type="button">Launch Solarion ↗</button></div>
- <div class="panel"><h2>Continue to Solarion</h2><p>Open your dashboard after signing in.</p><a class="btn" href="https://solarion-1.github.io/" style="display:inline-block;text-decoration:none">Open Solarion Dashboard ↗</a></div>
+ <div class="panel"><h2>Continue to Solarion</h2><p>Open your dashboard after signing in.</p><a class="btn" href="/" style="display:inline-block;text-decoration:none">Open Solarion Dashboard ↗</a></div>
  <div class="panel">
   <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><span class="tag" id="roleTag">Account</span><h2 id="welcome" style="margin:4px 0">Welcome</h2><span class="muted small" id="deviceInfo"></span></div><button class="btn secondary" id="logoutBtn">Sign out</button></div>
  </div>
@@ -85,9 +85,9 @@ $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const btn=
 $("bootstrapForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;msg("Creating the first administrator…");try{const secret=$("bootSecret").value;const r=await request("bootstrap_admin",{username:$("adminUser").value.trim().toLowerCase(),password:$("adminPass").value},false,{"x-solarion-bootstrap-key":secret});$("bootstrapForm").reset();$("bootstrapPanel").classList.add("hidden");msg(r.message||"Administrator created. Sign in above.","good")}catch(err){msg(err.message,"bad")}finally{btn.disabled=false}});
 $("createUserForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;try{const r=await request("admin_create_user",{username:$("newUser").value.trim().toLowerCase(),password:$("newPass").value,maxDevices:Number($("maxDevices").value)});$("createUserForm").reset();msg("Created account: "+r.user.username,"good");await loadUsers()}catch(err){msg(err.message,"bad")}finally{btn.disabled=false}});
 $("logoutBtn").onclick=async()=>{try{if(session?.access_token)await fetch(PROJECT+"/auth/v1/logout",{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+session.access_token}})}catch{}clearSession();$("signedArea").classList.add("hidden");$("authArea").classList.remove("hidden");msg("Signed out.","good")};
-$("launchSolarion").onclick=()=>{const target=localStorage.getItem("solarion-return-to");if(target&&(target.startsWith("/dashboard/")||target.startsWith("/Blockbound/")||target.startsWith("/Geometry_Dash/")||target.startsWith("/dadish/")||target.startsWith("/btd5/"))){localStorage.removeItem("solarion-return-to");window.location.href="https://solarion-1.github.io"+target}else{window.location.replace("https://solarion-1.github.io/")}};
+$("launchSolarion").onclick=()=>{const target=localStorage.getItem("solarion-return-to");if(target&&(target.startsWith("/dashboard/")||target.startsWith("/Blockbound/")||target.startsWith("/Geometry_Dash/")||target.startsWith("/dadish/")||target.startsWith("/btd5/"))){localStorage.removeItem("solarion-return-to");window.location.href="https://solarion-1.github.io"+target}else{window.location.replace("/")}};
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["users","devices","audit"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab))});
-function continueToRequestedPage(){const target=localStorage.getItem("solarion-return-to");if(!target){window.location.replace("https://solarion-1.github.io/");return}localStorage.removeItem("solarion-return-to");if(typeof target==="string"&&(target.startsWith("/dashboard/")||target.startsWith("/Blockbound/")||target.startsWith("/Geometry_Dash/")||target.startsWith("/dadish/")||target.startsWith("/btd5/"))){window.location.replace("https://solarion-1.github.io"+target)}else{window.location.replace("https://solarion-1.github.io/")}}
+function continueToRequestedPage(){const target=localStorage.getItem("solarion-return-to");if(!target){window.location.replace("/");return}localStorage.removeItem("solarion-return-to");if(typeof target==="string"&&(target.startsWith("/dashboard/")||target.startsWith("/Blockbound/")||target.startsWith("/Geometry_Dash/")||target.startsWith("/dadish/")||target.startsWith("/btd5/"))){window.location.replace("https://solarion-1.github.io"+target)}else{window.location.replace("/")}}
 async function init(){deviceKey=getDeviceKey();const restored=await restoreSession();if(restored){const raw=JSON.parse(localStorage.getItem("solarion-auth-session")||"{}");showSignedIn(raw.user?.user_metadata?.username||"your account",accountRole);msg("Your session was restored and device access was verified.","good");continueToRequestedPage()}else msg("Ready. Sign in with your Solarion username and password.");}
 init();
 })();
