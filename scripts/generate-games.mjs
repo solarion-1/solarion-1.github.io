@@ -239,7 +239,7 @@ for (const game of games) {
     '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
     '<meta name="theme-color" content="#080d18"><title>' + escapeHtml(game.title) + ' | Solarion</title>',
     "<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050912;color:#edf4ff;font:14px system-ui}header{height:46px;display:flex;align-items:center;gap:14px;padding:0 14px;background:#101a2c}a{color:#69e3ef;text-decoration:none}strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}iframe{display:block;width:100%;height:calc(100% - 46px);border:0;background:#000}</style></head>",
-    '<body><header><a href="/arcade.html">← Activity library</a><strong>' + escapeHtml(game.title) + '</strong><a href="' + src + '" target="_blank" rel="noopener">Open source game</a></header>',
+    '<body><header><a href="/activities.html">← Activity library</a><strong>' + escapeHtml(game.title) + '</strong><a href="' + src + '" target="_blank" rel="noopener">Open source game</a></header>',
     '<iframe src="' + src + '" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe></body></html>'
   ].join("\n");
   await fs.writeFile(path.join(outDir, game.slug + ".html"), html);
