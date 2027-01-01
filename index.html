@@ -3,111 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<title>Solarion | Interactive Learning & Projects</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Solarion is a collection of study tools, interactive activities, creative projects, and browser-based games.">
+<title>Solarion — Tools, Activities & Projects</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#111b2f;--line:rgba(153,184,230,.16);--text:#edf4ff;--muted:#9aaac3;--cyan:#69e3ef;--violet:#9b8cff}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(52,111,177,.22),transparent 34rem),radial-gradient(ellipse at 90% 15%,rgba(112,75,190,.17),transparent 30rem),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif}
-.shell{width:min(1160px,calc(100% - 36px));margin:auto}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-weight:900;letter-spacing:.14em}
-.brand span{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#07121b}
-nav{display:flex;gap:22px;color:var(--muted)}
-a{color:inherit;text-decoration:none}
-nav a:hover,.link:hover{color:var(--cyan)}
-.hero{padding:76px 0 38px}
-.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.76rem}
-.hero h1{font-size:clamp(3rem,8vw,5.7rem);line-height:.98;letter-spacing:-.065em;margin:14px 0}
-.hero h1 em{font-style:normal;color:var(--cyan)}
-.hero p{max-width:660px;color:var(--muted);font-size:1.1rem}
-.primary{display:inline-block;margin-top:16px;padding:13px 20px;border-radius:11px;background:linear-gradient(105deg,var(--cyan),#a6a0ff);color:#07121b;font-weight:850}
-.intro{margin:0 0 42px;padding:24px;border:1px solid rgba(105,227,239,.25);border-radius:17px;background:linear-gradient(115deg,rgba(20,52,72,.72),rgba(30,27,65,.65))}
-.intro h2{margin:0 0 6px;font-size:1.3rem}.intro p{margin:0;color:var(--muted);max-width:850px}
-.sectionhead{margin:20px 0}
-.sectionhead h2{margin:0;font-size:1.65rem}
-.sectionhead p{margin:3px 0;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding-bottom:46px}
-.card{padding:22px;border:1px solid var(--line);border-radius:17px;background:rgba(17,27,47,.82);min-height:190px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .18s ease,border-color .18s ease,background .18s ease}
-.card:hover{transform:translateY(-3px);border-color:rgba(105,227,239,.45);background:rgba(22,36,60,.95)}
-.feature{grid-column:span 3;min-height:190px;background:linear-gradient(115deg,rgba(20,52,72,.95),rgba(30,27,65,.9));border-color:rgba(105,227,239,.3)}
-.icon{font-size:1.5rem}
-.card h3{margin:12px 0 5px;font-size:1.2rem}
-.card p{margin:0 0 15px;color:var(--muted);flex:1}
-.link{color:var(--cyan);font-weight:800}
-.tag{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.85rem}
-@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.feature{grid-column:span 2}}
-@media(max-width:480px){nav{gap:9px;font-size:.86rem}.grid{grid-template-columns:1fr}.feature{grid-column:span 1}.hero{padding-top:55px}}
-
-/* First-visit orientation */
-.welcome-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(3,7,15,.82);backdrop-filter:blur(12px)}
-.welcome-overlay[hidden]{display:none}
-.welcome-panel{width:min(560px,100%);padding:30px;border:1px solid rgba(105,227,239,.35);border-radius:22px;background:linear-gradient(145deg,#14243b,#11152b);box-shadow:0 24px 90px #0009}
-.welcome-panel .eyebrow{margin-bottom:8px}.welcome-panel h2{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.08;margin:8px 0 12px}.welcome-panel p{color:var(--muted)}
-.welcome-panel ul{padding-left:20px;color:var(--muted)}.welcome-panel li{padding:3px 0}
-.welcome-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
-.welcome-actions button{border:0;border-radius:11px;padding:12px 18px;background:linear-gradient(105deg,var(--cyan),#a6a0ff);color:#07121b;font:inherit;font-weight:850;cursor:pointer}
-.welcome-actions a{color:var(--muted);font-weight:700}
-@media(prefers-reduced-motion:no-preference){.welcome-panel{animation:welcome-in .22s ease-out}@keyframes welcome-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e31;--panel2:#17263d;--line:#293b56;--text:#eef4ff;--muted:#a8b6ca;--accent:#82d9e8;--accent2:#a99bff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#101e32 0,#0b1220 42rem);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}.shell{width:min(1120px,calc(100% - 36px));margin:auto}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:900;letter-spacing:.16em}.brand b{display:inline-grid;place-items:center;width:35px;height:35px;margin-right:10px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b1220}nav{display:flex;gap:24px;color:var(--muted)}nav a:hover{color:var(--accent)}
+.hero{padding:76px 0 54px;max-width:780px}.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}.hero h1{font-size:clamp(3rem,8vw,5.7rem);letter-spacing:-.065em;line-height:1.02;margin:14px 0}.hero p{font-size:1.12rem;color:var(--muted);max-width:690px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.button{display:inline-block;padding:12px 18px;border-radius:10px;background:linear-gradient(110deg,var(--accent),#b8b1ff);color:#0b1220;font-weight:850}.button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+section{padding:22px 0 40px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}.section-head h2{font-size:1.65rem;margin:0}.section-head p{margin:4px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{display:flex;flex-direction:column;align-items:flex-start;min-height:190px;padding:22px;border:1px solid var(--line);border-radius:15px;background:rgba(18,30,49,.88)}.card:hover{border-color:#638aa9;background:var(--panel2)}.icon{font-size:1.55rem}.tag{margin-top:12px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}.card h3{margin:5px 0;font-size:1.2rem}.card p{margin:0 0 15px;color:var(--muted);flex:1}.card .link{color:var(--accent);font-weight:800}.feature{grid-column:span 2;background:linear-gradient(125deg,#18344a,#242548)}.note{border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--muted);background:#101a2b}footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature{grid-column:span 2}}@media(max-width:520px){nav{gap:12px;font-size:.86rem}.grid{grid-template-columns:1fr}.feature{grid-column:span 1}.hero{padding-top:55px}.section-head{display:block}}
 </style>
-
 </head>
-<body>\n<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeDescription" hidden>\n  <section class="welcome-panel">\n    <div class="eyebrow">Welcome to Solarion</div>\n    <h2 id="welcomeTitle">Explore, experiment, and create.</h2>\n    <p id="welcomeDescription">Solarion is a collection of interactive experiences and digital projects. Different activities can offer opportunities to practice reasoning, planning, pattern recognition, coordination, and creativity.</p>\n    <ul><li>Explore puzzles, strategy experiences, and entertainment games.</li><li>Try creative projects and learn by experimenting.</li><li>Choose activities that fit your interests and the rules of your environment.</li></ul>\n    <div class="welcome-actions"><button type="button" id="welcomeContinue">Continue to Solarion</button><a href="/terms.html">Learning &amp; responsible use</a></div>\n  </section>\n</div>
+<body>
 <div class="shell">
-<header>
-<a class="brand" href="/"><span>S</span>SOLARION</a>
-<nav><a href="#activities">Activities</a><a href="#projects">Projects</a><a href="https://github.com/solarion-1" target="_blank" rel="noopener">GitHub ↗</a></nav>
-</header>
+<header><a class="brand" href="/"><b>S</b>SOLARION</a><nav aria-label="Main navigation"><a href="/study-tools.html">Study tools</a><a href="/activities.html">Activities</a><a href="#projects">Projects</a><a href="https://github.com/solarion-1" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <main>
 <section class="hero">
-<div class="eyebrow">Your Solarion hub</div>
-<h1>Think. Explore.<br><em>Build something.</em></h1>
-<p>A collection of interactive experiences and digital projects. Explore, experiment, practice useful skills, and follow your curiosity.</p>
-<a class="primary" href="/activities.html">Explore the activity library ↗</a>
+<div class="eyebrow">A space to learn, explore & create</div>
+<h1>Make room for<br>curiosity.</h1>
+<p>Solarion brings together practical study tools, interactive activities, creative projects, and browser-based games in one organized place.</p>
+<div class="actions"><a class="button" href="/study-tools.html">Explore study tools</a><a class="button secondary" href="/activities.html">Browse all activities</a></div>
 </section>
-<section class="intro" aria-labelledby="approach-title">
-<h2 id="approach-title">Learning through interaction</h2>
-<p>Different activities invite different kinds of thinking: recognizing patterns, planning a strategy, responding to changing situations, solving puzzles, and creating things. The library also includes games for entertainment, so each activity should be understood on its own merits—not as a formal lesson or a guaranteed learning outcome.</p>
-</section>
-<section id="activities">
-<div class="sectionhead"><h2>Interactive activities</h2><p>Explore puzzles, strategy experiences, arcade classics, and more.</p></div>
+<section aria-labelledby="tools-title">
+<div class="section-head"><div><h2 id="tools-title">Study & productivity</h2><p>Useful tools for working through ideas and everyday tasks.</p></div></div>
 <div class="grid">
-<article class="card feature"><div class="icon">◇</div><div class="tag">Interactive library</div><h3>Activity Library</h3><p>Search the larger browser-based collection, discover experiences, and save your favorites.</p><a class="link" href="/activities.html">Explore the library →</a></article>
-<article class="card"><div class="icon">🔢</div><div class="tag">Puzzle · Number reasoning</div><h3>2048</h3><p>Combine matching tiles and plan moves to reach the target number.</p><a class="link" href="/games/2048.html">Open 2048 →</a></article>
-<article class="card"><div class="icon">🐍</div><div class="tag">Arcade · Timing</div><h3>Snake</h3><p>Navigate carefully, react to changing space, and avoid collisions.</p><a class="link" href="/games/snake.html">Open Snake →</a></article>
-<article class="card"><div class="icon">🧱</div><div class="tag">Puzzle · Spatial planning</div><h3>Tetris</h3><p>Fit falling shapes together and plan placements to clear lines.</p><a class="link" href="/games/tetris.html">Open Tetris →</a></article>
-<article class="card"><div class="icon">🏓</div><div class="tag">Arcade · Reflexes</div><h3>Pong</h3><p>Track movement and time your paddle to return the ball.</p><a class="link" href="/games/pong.html">Open Pong →</a></article>
-<article class="card"><div class="icon">🧱</div><div class="tag">Arcade · Coordination</div><h3>Breakout</h3><p>Track the ball, choose angles, and keep it in play.</p><a class="link" href="/games/breakout.html">Open Breakout →</a></article>
-<article class="card"><div class="icon">💣</div><div class="tag">Puzzle · Deduction</div><h3>Minesweeper</h3><p>Use clues and logical deductions to clear the board.</p><a class="link" href="/games/minesweeper.html">Open Minesweeper →</a></article>
-<article class="card"><div class="icon">🧠</div><div class="tag">Puzzle · Memory</div><h3>Memory</h3><p>Remember positions and match pairs of cards.</p><a class="link" href="/games/memory.html">Open Memory →</a></article>
-<article class="card"><div class="icon">⭕</div><div class="tag">Board · Strategy</div><h3>Tic-Tac-Toe</h3><p>Consider possible moves and aim to make three in a row.</p><a class="link" href="/games/tic-tac-toe.html">Open Tic-Tac-Toe →</a></article>
-<article class="card"><div class="icon">🔨</div><div class="tag">Arcade · Reaction</div><h3>Whack-a-Mole</h3><p>Respond to quick changes and practice reaction timing.</p><a class="link" href="/games/whack-a-mole.html">Open Whack-a-Mole →</a></article>
-<article class="card"><div class="icon">🥕</div><div class="tag">Platform game</div><h3>Dadish</h3><p>A radish dad platforming adventure.</p><a class="link" href="https://solarion-1.github.io/dadish/" target="_blank" rel="noopener">Open Dadish ↗</a></article>
-<article class="card"><div class="icon">🎈</div><div class="tag">Strategy · Tower defense</div><h3>Bloons TD 5</h3><p>Build defenses, manage resources, and respond to waves of opponents.</p><a class="link" href="https://solarion-1.github.io/btd5/" target="_blank" rel="noopener">Open Bloons TD 5 ↗</a></article>
-<article class="card"><div class="icon">◆</div><div class="tag">Platform · Rhythm</div><h3>Geometry Dash</h3><p>Navigate rhythm-based levels with timing and precision.</p><a class="link" href="https://solarion-1.github.io/Geometry_Dash/" target="_blank" rel="noopener">Open Geometry Dash ↗</a></article>
+<article class="card feature"><div class="icon">▦</div><div class="tag">Study workspace</div><h3>Solarion Study Tools</h3><p>Use a calculator, convert common units, keep notes in this browser, and sketch ideas on a digital whiteboard.</p><a class="link" href="/study-tools.html">Open the study workspace →</a></article>
+<article class="card"><div class="icon">🧮</div><div class="tag">Math utility</div><h3>Calculator & converter</h3><p>Work through arithmetic and convert length, mass, temperature, and volume.</p><a class="link" href="/study-tools.html#calculator">Open tools →</a></article>
+<article class="card"><div class="icon">📝</div><div class="tag">Productivity</div><h3>Notes & whiteboard</h3><p>Save notes locally and sketch diagrams or quick explanations.</p><a class="link" href="/study-tools.html#workspace">Open workspace →</a></article>
 </div>
 </section>
-<section id="projects">
-<div class="sectionhead"><h2>Digital projects</h2><p>Explore software and creative projects from Solarion.</p></div>
+<section aria-labelledby="activities-title">
+<div class="section-head"><div><h2 id="activities-title">Interactive activity library</h2><p>A searchable collection of puzzles, challenges, and entertainment games.</p></div><a class="link" href="/activities.html">View library →</a></div>
 <div class="grid">
-<article class="card"><div class="icon">◈</div><div class="tag">Software</div><h3>Solarion Browser</h3><p>A desktop browser project focused on useful features and efficient performance.</p><a class="link" href="https://github.com/solarion-1/solarion-browser" target="_blank" rel="noopener">Repository ↗</a></article>
-<article class="card"><div class="icon">▦</div><div class="tag">Creative project</div><h3>Blockbound</h3><p>Explore, build, craft, and survive in a browser-based voxel world.</p><a class="link" href="https://solarion-1.github.io/Blockbound/" target="_blank" rel="noopener">Open Blockbound ↗</a></article>
+<article class="card"><div class="icon">🧩</div><div class="tag">Puzzle collection</div><h3>Browse activities</h3><p>Find an experience by name, save favorites, and revisit recent selections.</p><a class="link" href="/activities.html">Explore activities →</a></article>
+<article class="card"><div class="icon">🎮</div><div class="tag">Entertainment</div><h3>Browser games</h3><p>The library includes games intended for entertainment. Listings identify games as games.</p><a class="link" href="/activities.html">Browse games →</a></article>
+<article class="card"><div class="icon">🧠</div><div class="tag">Independent exploration</div><h3>Try something new</h3><p>Explore different formats and choose activities that interest you.</p><a class="link" href="/activities.html">Find an activity →</a></article>
 </div>
 </section>
+<section id="projects" aria-labelledby="projects-title">
+<div class="section-head"><div><h2 id="projects-title">Solarion projects</h2><p>Software and creative experiments built under the Solarion name.</p></div></div>
+<div class="grid">
+<article class="card"><div class="icon">◈</div><div class="tag">Desktop software</div><h3>Solarion Browser</h3><p>A browser project focused on useful features, workspaces, and efficient performance.</p><a class="link" href="https://github.com/solarion-1/solarion-browser" target="_blank" rel="noopener">View project ↗</a></article>
+<article class="card"><div class="icon">▦</div><div class="tag">Creative project</div><h3>Blockbound</h3><p>A browser-based voxel world focused on exploration, building, crafting, and survival.</p><a class="link" href="https://solarion-1.github.io/Blockbound/" target="_blank" rel="noopener">Open Blockbound ↗</a></article>
+<article class="card"><div class="icon">⌘</div><div class="tag">Open development</div><h3>Solarion on GitHub</h3><p>Follow the source code and ongoing development of Solarion projects.</p><a class="link" href="https://github.com/solarion-1" target="_blank" rel="noopener">Visit GitHub ↗</a></article>
+</div>
+</section>
+<div class="note">Solarion contains a mix of study utilities, creative projects, interactive activities, and entertainment. Each item is described according to what it actually does.</div>
 </main>
-<footer>© <span id="year"></span> Solarion · Built with curiosity. · <a href="/terms.html">Learning &amp; Responsible Use</a></footer>
+<footer>© <span id="year"></span> Solarion · <a href="/terms.html">Learning & responsible use</a></footer>
 </div>
-<script>
-document.getElementById("year").textContent=new Date().getFullYear();
-(function(){
- const overlay=document.getElementById("welcomeOverlay"),button=document.getElementById("welcomeContinue");
- let seen=false;try{seen=localStorage.getItem("solarion-welcome-seen-v1")==="yes"}catch(_){}
- if(!seen){overlay.hidden=false;button.focus()}
- function close(){overlay.hidden=true;try{localStorage.setItem("solarion-welcome-seen-v1","yes")}catch(_){}}
- button.addEventListener("click",close);
- document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!overlay.hidden)close()});
-})();
-</script>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
